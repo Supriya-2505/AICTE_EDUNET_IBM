@@ -1,0 +1,285 @@
+{
+  "name": "AI-Powered Mental Wellness Agent",
+  "description": "Multi-agent Langflow workflow for the AI-Powered Mental Wellness Agent, built with IBM watsonx.ai and IBM Granite models.",
+  "domain": "Healthcare",
+  "created_at": "2026-07-12T11:47:51.854962+00:00",
+  "updated_at": "2026-07-12T11:47:51.854962+00:00",
+  "endpoint_name": "mental-wellness-agent",
+  "is_component": false,
+  "data": {
+    "nodes": [
+      {
+        "id": "ChatInput-8a52f14a",
+        "type": "genericNode",
+        "position": {
+          "x": 60,
+          "y": 380
+        },
+        "data": {
+          "id": "ChatInput-8a52f14a",
+          "type": "ChatInput",
+          "node": {
+            "display_name": "Chat input",
+            "description": "Get chat inputs from the playground",
+            "template": {
+              "input_value": {
+                "value": "How can I manage my exam stress?",
+                "type": "str"
+              }
+            },
+            "base_classes": [
+              "ChatInput"
+            ]
+          }
+        }
+      },
+      {
+        "id": "Agent-e0413c79",
+        "type": "genericNode",
+        "position": {
+          "x": 420,
+          "y": 220
+        },
+        "data": {
+          "id": "Agent-e0413c79",
+          "type": "Agent",
+          "node": {
+            "display_name": "Wellness Knowledge Agent",
+            "description": "Retrieves and summarizes mental health information using RAG",
+            "template": {
+              "agent_llm": {
+                "value": "OpenAI",
+                "type": "str"
+              },
+              "model_name": {
+                "value": "gpt-4.1",
+                "type": "str"
+              },
+              "agent_instructions": {
+                "value": "You are a helpful assistant that retrieves and summarizes verified mental health information from trusted sources such as WHO guidelines and clinical resources.",
+                "type": "str"
+              },
+              "tools": {
+                "value": [
+                  "WebSearchTool",
+                  "VectorStoreTool"
+                ],
+                "type": "list"
+              }
+            },
+            "base_classes": [
+              "Agent"
+            ]
+          }
+        }
+      },
+      {
+        "id": "Tool-b6dc5a0b",
+        "type": "genericNode",
+        "position": {
+          "x": 420,
+          "y": 520
+        },
+        "data": {
+          "id": "Tool-b6dc5a0b",
+          "type": "WebSearchTool",
+          "node": {
+            "display_name": "Web search",
+            "description": "Fetches verified wellness sources",
+            "template": {
+              "engine": {
+                "value": "google",
+                "type": "str"
+              }
+            },
+            "base_classes": [
+              "WebSearchTool"
+            ]
+          }
+        }
+      },
+      {
+        "id": "Agent-e3454ee1",
+        "type": "genericNode",
+        "position": {
+          "x": 760,
+          "y": 220
+        },
+        "data": {
+          "id": "Agent-e3454ee1",
+          "type": "Agent",
+          "node": {
+            "display_name": "Wellness Recommendation Agent",
+            "description": "Generates personalized self-care plans based on user inputs",
+            "template": {
+              "agent_llm": {
+                "value": "IBM",
+                "type": "str"
+              },
+              "model_name": {
+                "value": "granite-4.0-8b-instruct",
+                "type": "str"
+              },
+              "agent_instructions": {
+                "value": "You are an amazing wellness coach that builds personalized self-care plans based on age, mental health history, lifestyle, and personal goals.",
+                "type": "str"
+              },
+              "tools": {
+                "value": [],
+                "type": "list"
+              }
+            },
+            "base_classes": [
+              "Agent"
+            ]
+          }
+        }
+      },
+      {
+        "id": "Agent-41590a43",
+        "type": "genericNode",
+        "position": {
+          "x": 760,
+          "y": 560
+        },
+        "data": {
+          "id": "Agent-41590a43",
+          "type": "Agent",
+          "node": {
+            "display_name": "Care Advisory Agent",
+            "description": "Provides preventive mental-health suggestions",
+            "template": {
+              "agent_llm": {
+                "value": "OpenAI",
+                "type": "str"
+              },
+              "model_name": {
+                "value": "gpt-4.1",
+                "type": "str"
+              },
+              "agent_instructions": {
+                "value": "You are a knowledgeable care advisor that suggests preventive coping strategies for common conditions such as anxiety or stress.",
+                "type": "str"
+              },
+              "tools": {
+                "value": [],
+                "type": "list"
+              }
+            },
+            "base_classes": [
+              "Agent"
+            ]
+          }
+        }
+      },
+      {
+        "id": "Tool-4ae4050b",
+        "type": "genericNode",
+        "position": {
+          "x": 1000,
+          "y": 400
+        },
+        "data": {
+          "id": "Tool-4ae4050b",
+          "type": "FileComponent",
+          "node": {
+            "display_name": "File component",
+            "description": "Stores and retrieves mood logs and journal entries",
+            "template": {
+              "path": {
+                "value": "./mood_logs",
+                "type": "str"
+              }
+            },
+            "base_classes": [
+              "FileComponent"
+            ]
+          }
+        }
+      },
+      {
+        "id": "ChatOutput-fd0aabee",
+        "type": "genericNode",
+        "position": {
+          "x": 1180,
+          "y": 300
+        },
+        "data": {
+          "id": "ChatOutput-fd0aabee",
+          "type": "ChatOutput",
+          "node": {
+            "display_name": "Chat output",
+            "description": "Displays the wellness response in the playground",
+            "template": {},
+            "base_classes": [
+              "ChatOutput"
+            ]
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-ChatInput-8a52f14a-Agent-e0413c79",
+        "source": "ChatInput-8a52f14a",
+        "target": "Agent-e0413c79",
+        "sourceHandle": "ChatInput-8a52f14a-output",
+        "targetHandle": "Agent-e0413c79-input"
+      },
+      {
+        "id": "edge-ChatInput-8a52f14a-Tool-b6dc5a0b",
+        "source": "ChatInput-8a52f14a",
+        "target": "Tool-b6dc5a0b",
+        "sourceHandle": "ChatInput-8a52f14a-output",
+        "targetHandle": "Tool-b6dc5a0b-input"
+      },
+      {
+        "id": "edge-Agent-e0413c79-Agent-e3454ee1",
+        "source": "Agent-e0413c79",
+        "target": "Agent-e3454ee1",
+        "sourceHandle": "Agent-e0413c79-output",
+        "targetHandle": "Agent-e3454ee1-input"
+      },
+      {
+        "id": "edge-Tool-b6dc5a0b-Agent-e3454ee1",
+        "source": "Tool-b6dc5a0b",
+        "target": "Agent-e3454ee1",
+        "sourceHandle": "Tool-b6dc5a0b-output",
+        "targetHandle": "Agent-e3454ee1-input"
+      },
+      {
+        "id": "edge-Agent-e3454ee1-Agent-41590a43",
+        "source": "Agent-e3454ee1",
+        "target": "Agent-41590a43",
+        "sourceHandle": "Agent-e3454ee1-output",
+        "targetHandle": "Agent-41590a43-input"
+      },
+      {
+        "id": "edge-Agent-e3454ee1-Tool-4ae4050b",
+        "source": "Agent-e3454ee1",
+        "target": "Tool-4ae4050b",
+        "sourceHandle": "Agent-e3454ee1-output",
+        "targetHandle": "Tool-4ae4050b-input"
+      },
+      {
+        "id": "edge-Agent-41590a43-Tool-4ae4050b",
+        "source": "Agent-41590a43",
+        "target": "Tool-4ae4050b",
+        "sourceHandle": "Agent-41590a43-output",
+        "targetHandle": "Tool-4ae4050b-input"
+      },
+      {
+        "id": "edge-Tool-4ae4050b-ChatOutput-fd0aabee",
+        "source": "Tool-4ae4050b",
+        "target": "ChatOutput-fd0aabee",
+        "sourceHandle": "Tool-4ae4050b-output",
+        "targetHandle": "ChatOutput-fd0aabee-input"
+      }
+    ],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 0.75
+    }
+  }
+}
